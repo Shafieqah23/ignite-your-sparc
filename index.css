@@ -1,0 +1,113 @@
+:root {
+    --sparc-blue: #3b82f6;
+    --sparc-red: #ef4444;
+    --sparc-gradient-blue: linear-gradient(135deg, #60a5fa, #3b82f6);
+    --sparc-gradient-red: linear-gradient(135deg, #f87171, #ef4444);
+    --bg-deep: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1c1d1f;
+    --text-muted: #64748b;
+    --border-main: #e2e8f0;
+
+    /* Legacy Udemy placeholders mapped to new light palette */
+    --udemy-navy: #1c1d1f;
+    --udemy-indigo: var(--sparc-blue);
+    --udemy-indigo-light: #60a5fa;
+    --udemy-gray-100: #f1f5f9;
+    --udemy-gray-200: #e2e8f0;
+    --udemy-gray-300: #94a3b8;
+    --bg-main: var(--bg-card);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Branded Light Background */
+.circuit-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-deep);
+    background-image: radial-gradient(#e2e8f0 0.5px, transparent 0.5px);
+    background-size: 32px 32px;
+    opacity: 0.8;
+    z-index: -2;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-main);
+}
+
+.card-shadow {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--udemy-gray-200);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--sparc-blue);
+}
+
+.udemy-button-primary {
+    background: var(--udemy-navy);
+    color: white;
+    padding: 12px 24px;
+    font-weight: 700;
+    border-radius: 0;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.udemy-button-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    background: #000000;
+}
+
+.fire-lightning-gradient {
+    background: var(--sparc-gradient-blue);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Additional UI Tokens */
+.border-sparc {
+    border-color: var(--border-main);
+}
+
+.bg-sparc-card {
+    background-color: var(--bg-card);
+}
+
+.text-sparc-blue {
+    color: var(--sparc-blue);
+}
+
+.text-sparc-red {
+    color: var(--sparc-red);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Ignite your Sparc",
+  "description": "An interactive, gamified learning platform for mastering the Google AI ecosystem, featuring reasoning labs, dashboards, and agentic workflows based on the Associate Level handbook.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
