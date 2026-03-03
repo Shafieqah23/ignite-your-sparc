@@ -846,6 +846,258 @@ const GeminiReasoningLab: React.FC<{ onComplete: () => void }> = ({ onComplete }
   );
 };
 
+const FirebaseRAGLab: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+  const [chunkSize, setChunkSize] = useState(256);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [retrievalResult, setRetrievalResult] = useState<any[] | null>(null);
+
+  const mockDocuments = [
+    { title: "Safety Protocol v1", content: "All employees must wear safety goggles in the laboratory area at all times." },
+    { title: "Network Architecture", content: "The VPC perimeter is defined by the security rules in the cloud console." },
+    { title: "Employee Benefits", content: "Health insurance covers dental and vision checkups once every six months." }
+  ];
+
+  const handleSimulate = () => {
+    setIsProcessing(true);
+    setTimeout(() => {
+      const results = mockDocuments.map(doc => ({
+        ...doc,
+        similarity: (Math.random() * 0.4 + 0.6).toFixed(2)
+      })).sort((a, b) => Number(b.similarity) - Number(a.similarity));
+      setRetrievalResult(results);
+      setIsProcessing(false);
+    }, 1500);
+  };
+
+  return (
+    <LabCard title="RAG & Vector Search Lab" icon={<Microscope size={28} />}>
+      <div className="space-y-8">
+        <div className="p-6 bg-slate-50 border border-slate-200">
+          <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4 block">1. Configure Chunking Strategy</label>
+          <div className="flex items-center gap-6">
+            <input
+              type="range" min="128" max="1024" step="128"
+              value={chunkSize}
+              onChange={(e) => setChunkSize(Number(e.target.value))}
+              className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#3b82f6]"
+            />
+            <span className="text-xl font-bold w-20 text-center">{chunkSize} <span className="text-[10px] text-gray-400">Tokens</span></span>
+          </div>
+          <p className="text-[10px] text-gray-400 mt-2 italic">Optimal RAG retrieval typically occurs between 256-512 tokens.</p>
+          {chunkSize > 512 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 text-[10px] text-orange-600 font-bold flex items-center gap-2">
+              <AlertTriangle size={12} /> WARNING: Large chunks may dilute context and increase token overhead.
+            </motion.div>
+          )}
+          {chunkSize < 256 && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-2 text-[10px] text-blue-600 font-bold flex items-center gap-2">
+              <Info size={12} /> NOTE: Small chunks provide precision but may lose semantic coherence.
+            </motion.div>
+          )}
+        </div>
+
+        <button
+          onClick={handleSimulate}
+          disabled={isProcessing}
+          className="w-full py-5 bg-[#1c1d1f] text-white font-bold text-lg flex items-center justify-center gap-4 hover:bg-black transition-all"
+        >
+          {isProcessing ? <Loader2 className="animate-spin" /> : <Microscope size={24} />}
+          Ingest & Query Vector DB
+        </button>
+
+        <AnimatePresence>
+          {retrievalResult && (
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+              <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Semantic Search Results</h4>
+              {retrievalResult.map((res, i) => (
+                <div key={i} className="p-4 bg-white border border-gray-200 flex justify-between items-center group hover:border-[#3b82f6] transition-all">
+                  <div className="flex-1">
+                    <div className="text-sm font-bold">{res.title}</div>
+                    <div className="text-xs text-gray-500 truncate max-w-md">{res.content}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-[10px] font-bold text-[#3b82f6]">Similarity</div>
+                    <div className="text-sm font-bold">{res.similarity}</div>
+                  </div>
+                </div>
+              ))}
+              <button
+                onClick={onComplete}
+                className="w-full py-4 bg-green-600 text-white font-bold uppercase text-xs tracking-widest mt-4 hover:bg-green-700 transition-all"
+              >
+                Complete Architecture Review (+1500 XP)
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </LabCard>
+  );
+};
+
+const LookerDashboardLab: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+  const [modelType, setModelType] = useState<'Flash' | 'Pro'>('Flash');
+
+  const metrics = {
+    Flash: { latency: "0.8s", cost: "$0.02", quality: "82%" },
+    Pro: { latency: "4.5s", cost: "$0.18", quality: "97%" }
+  };
+
+  return (
+    <LabCard title="ROI Performance Dashboard" icon={<BarChart3 size={28} />}>
+      <div className="space-y-8">
+        <div className="grid grid-cols-2 gap-4">
+          <button
+            onClick={() => setModelType('Flash')}
+            className={`p-6 border-2 transition-all ${modelType === 'Flash' ? 'border-[#3b82f6] bg-blue-50' : 'border-gray-100 bg-white hover:border-gray-300'}`}
+          >
+            <Zap size={24} className={modelType === 'Flash' ? 'text-[#3b82f6]' : 'text-gray-300'} />
+            <div className="mt-4 font-bold">Gemini Flash</div>
+            <div className="text-[10px] text-gray-500 font-bold uppercase">Efficiency Tier</div>
+          </button>
+          <button
+            onClick={() => setModelType('Pro')}
+            className={`p-6 border-2 transition-all ${modelType === 'Pro' ? 'border-[#3b82f6] bg-blue-50' : 'border-gray-100 bg-white hover:border-gray-300'}`}
+          >
+            <Brain size={24} className={modelType === 'Pro' ? 'text-[#3b82f6]' : 'text-gray-300'} />
+            <div className="mt-4 font-bold">Gemini Pro</div>
+            <div className="text-[10px] text-gray-500 font-bold uppercase">Reasoning Tier</div>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-3 gap-4">
+          <div className="p-4 bg-gray-50 border border-gray-200 text-center">
+            <div className="text-[10px] font-bold text-gray-400 uppercase mb-1">Latency</div>
+            <div className="text-xl font-bold text-[#1c1d1f]">{metrics[modelType].latency}</div>
+          </div>
+          <div className="p-4 bg-gray-50 border border-gray-200 text-center">
+            <div className="text-[10px] font-bold text-gray-400 uppercase mb-1">Cost / 1K</div>
+            <div className="text-xl font-bold text-red-600">{metrics[modelType].cost}</div>
+          </div>
+          <div className="p-4 bg-gray-50 border border-gray-200 text-center">
+            <div className="text-[10px] font-bold text-gray-400 uppercase mb-1">Quality Score</div>
+            <div className="text-xl font-bold text-green-600">{metrics[modelType].quality}</div>
+          </div>
+        </div>
+
+        <div className="p-4 bg-blue-50 border border-blue-100">
+          <div className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2">Architect's Recommendation</div>
+          <p className="text-xs font-medium text-blue-800 leading-relaxed">
+            {modelType === 'Flash'
+              ? "Gemini Flash is ideal for high-frequency categorization. Use it for 80% of your operational workloads."
+              : "Gemini Pro is required for multi-dimensional reasoning. Use it for high-value architectural synthesis."}
+          </p>
+        </div>
+
+        <div className="h-48 bg-gray-50 border border-gray-200 p-4">
+          <ResponsiveContainer width="100%" height="100%">
+            <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis type="number" dataKey="cost" name="Cost" unit="$" label={{ value: 'Cost', position: 'bottom' }} />
+              <YAxis type="number" dataKey="quality" name="Quality" unit="%" label={{ value: 'Quality', angle: -90, position: 'left' }} />
+              <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+              <Scatter name="Models" data={MOCK_CHART_DATA} fill="#3b82f6" />
+            </ScatterChart>
+          </ResponsiveContainer>
+        </div>
+
+        <button
+          onClick={onComplete}
+          className="w-full py-5 bg-[#1c1d1f] text-white font-bold text-lg hover:bg-black transition-all"
+        >
+          Verify Strategic Allocation (+1200 XP)
+        </button>
+      </div>
+    </LabCard>
+  );
+};
+
+const AgentOrchestrationLab: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+  const [activeAgent, setActiveAgent] = useState<'manager' | 'worker' | 'auditor' | null>(null);
+  const [workflowStatus, setWorkflowStatus] = useState<'idle' | 'running' | 'complete'>('idle');
+
+  const runOrchestration = () => {
+    setWorkflowStatus('running');
+    setActiveAgent('manager');
+    setTimeout(() => {
+      setActiveAgent('worker');
+      setTimeout(() => {
+        setActiveAgent('auditor');
+        setTimeout(() => {
+          setWorkflowStatus('complete');
+          setActiveAgent(null);
+        }, 1500);
+      }, 1500);
+    }, 1500);
+  };
+
+  return (
+    <LabCard title="Multi-Agent Orchestration" icon={<Cpu size={28} />}>
+      <div className="space-y-12">
+        <div className="relative flex flex-col items-center gap-12">
+          {/* Manager */}
+          <motion.div
+            animate={{ borderColor: activeAgent === 'manager' ? '#3b82f6' : '#e2e8f0', scale: activeAgent === 'manager' ? 1.1 : 1 }}
+            className="w-48 p-4 border-2 bg-white z-10 text-center"
+          >
+            <div className="text-[10px] font-bold text-[#3b82f6] uppercase mb-1">Tier 1: Manager</div>
+            <div className="text-sm font-bold">Objective Deconstructor</div>
+            {activeAgent === 'manager' && <motion.div layoutId="active-ind" className="h-1 bg-[#3b82f6] mt-2" />}
+          </motion.div>
+
+          <div className="flex gap-24">
+             {/* Worker */}
+            <motion.div
+              animate={{ borderColor: activeAgent === 'worker' ? '#3b82f6' : '#e2e8f0', scale: activeAgent === 'worker' ? 1.1 : 1 }}
+              className="w-40 p-4 border-2 bg-white z-10 text-center"
+            >
+              <div className="text-[10px] font-bold text-[#3b82f6] uppercase mb-1">Tier 2: Worker</div>
+              <div className="text-sm font-bold">Research Specialist</div>
+            {activeAgent === 'worker' && <motion.div layoutId="active-ind" className="h-1 bg-[#3b82f6] mt-2" />}
+            </motion.div>
+
+             {/* Auditor */}
+            <motion.div
+              animate={{ borderColor: activeAgent === 'auditor' ? '#3b82f6' : '#e2e8f0', scale: activeAgent === 'auditor' ? 1.1 : 1 }}
+              className="w-40 p-4 border-2 bg-white z-10 text-center"
+            >
+              <div className="text-[10px] font-bold text-[#3b82f6] uppercase mb-1">Tier 3: Auditor</div>
+              <div className="text-sm font-bold">Logical Verifier</div>
+            {activeAgent === 'auditor' && <motion.div layoutId="active-ind" className="h-1 bg-[#3b82f6] mt-2" />}
+            </motion.div>
+          </div>
+
+          {/* Connection Lines (SVGs or simple CSS) */}
+          <div className="absolute inset-0 flex items-center justify-center -z-10 pt-16">
+            <svg width="400" height="200" className="opacity-20">
+              <line x1="200" y1="20" x2="100" y2="150" stroke="black" strokeWidth="2" />
+              <line x1="200" y1="20" x2="300" y2="150" stroke="black" strokeWidth="2" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="flex gap-4">
+          <button
+            onClick={runOrchestration}
+            disabled={workflowStatus === 'running'}
+            className="flex-1 py-5 bg-[#1c1d1f] text-white font-bold text-lg hover:bg-black transition-all disabled:opacity-50"
+          >
+            {workflowStatus === 'running' ? 'Executing Orchestration...' : 'Trigger ADK Workflow'}
+          </button>
+          {workflowStatus === 'complete' && (
+            <button
+              onClick={onComplete}
+              className="px-8 py-5 bg-green-600 text-white font-bold uppercase text-xs tracking-widest hover:bg-green-700 transition-all"
+            >
+              Collect XP
+            </button>
+          )}
+        </div>
+      </div>
+    </LabCard>
+  );
+};
+
 const Gemini3FrontierLab: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
   const [paradox, setParadox] = useState("");
   const [trace, setTrace] = useState<string[]>([]);
@@ -978,6 +1230,9 @@ export const LabRunner: React.FC<LabProps> = ({ chapter, onComplete }) => {
   if (chapter.id === 'workspace-studio') return <WorkspaceStudioLab onComplete={() => onComplete(chapter.id)} />;
   if (chapter.id === 'image-gen') return <ImageGenLab onComplete={() => onComplete(chapter.id)} />;
   if (chapter.id === 'gemini-live') return <GeminiLiveLab onComplete={() => onComplete(chapter.id)} />;
+  if (chapter.id === 'firebase-house') return <FirebaseRAGLab onComplete={() => onComplete(chapter.id)} />;
+  if (chapter.id === 'looker-dashboard') return <LookerDashboardLab onComplete={() => onComplete(chapter.id)} />;
+  if (chapter.id === 'agent-adk') return <AgentOrchestrationLab onComplete={() => onComplete(chapter.id)} />;
 
   return (
     <div className="p-12 text-center border-2 border-dashed border-gray-200">

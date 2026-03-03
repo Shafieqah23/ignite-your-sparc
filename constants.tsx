@@ -22,18 +22,41 @@ In the Google House, we don't just 'chat' with models; we engineer ecosystems. T
 
 ### The SPARC Methodology
 
-To build production-grade AI systems, we follow the **SPARC framework**:
+To build production-grade AI systems, we follow the **SPARC framework**, a multi-layered approach to AI Solution Architecture:
 
-1. **S - Situation**: Establish the full project context, technical constraints, and organizational goals. Without a clear situation, AI reasoning lacks a 'north star.'
-2. **P - Problem**: Identify high-value, specific problems that are uniquely solvable by Generative AI. Focus on bottlenecks where reasoning, not just retrieval, is required.
-3. **A - Architecture**: Design the reasoning flows. This includes selecting the right model tiers (Pro vs. Flash), designing system instructions, and mapping multi-agent interactions.
-4. **R - Results**: Define and measure success. Move beyond 'vibes' to technical KPIs, business ROI, and latency/cost benchmarks.
-5. **C - Control**: Implement the governance layer. This involves safety guardrails, human-in-the-loop validation, and continuous MLOps monitoring.
+#### 1. S - Situation
+Establish the full project context, technical constraints, and organizational goals.
+- **Environmental Scan**: Identify the current tech stack (e.g., Google Workspace, Firebase).
+- **Constraint Mapping**: Define latency requirements, budget caps, and data residency laws.
+- **Architect's Insight**: Without a clear situation, AI reasoning lacks a 'north star.'
+
+#### 2. P - Problem
+Identify high-value, specific problems that are uniquely solvable by Generative AI.
+- **Reasoning vs. Retrieval**: Focus on bottlenecks where complex deduction, not just simple data fetching, is required.
+- **Problem Deconstruction**: Break "vague" business complaints into atomic technical tasks.
+
+#### 3. A - Architecture
+Design the reasoning flows and model orchestration.
+- **Model Selection**: Strategic allocation between **Gemini Pro** (Deep Reasoning) and **Gemini Flash** (High-Frequency Speed).
+- **Prompt Engineering**: Designing persistent System Instructions and RISEN-compliant prompt structures.
+- **Agentic Logic**: Mapping multi-agent interactions and tool-use (Function Calling).
+
+#### 4. R - Results
+Define and measure success through technical and business KPIs.
+- **ROI Formula**: (Time Saved × Hourly Rate) - (Token Costs + Integration Overhead).
+- **Technical Benchmarks**: Measure hallucination rates, groundedness scores, and end-to-end latency.
+
+#### 5. C - Control
+Implement the governance and safety layer.
+- **Guardrails**: Define strict behavioral constraints and safety filters.
+- **Verification**: Human-in-the-loop (HITL) validation and automated unit testing for reasoning loops.
+- **MLOps**: Continuous monitoring for model drift and performance degradation.
 
 ![The SPARC Methodology](/assets/sparc_methodology.png)`,
         objective: "Understand the transition from generative chat to structural reasoning and the SPARC methodology.",
         deliverables: [
-          { title: "Architect Mindset Audit", type: "text", description: "Self-assessment of current AI proficiency and goals." }
+          { title: "Architect Mindset Audit (JSON)", type: "code", description: "Self-assessment of current AI proficiency and technical goals in structured format." },
+          { title: "SPARC Workflow Diagram (Mermaid)", type: "visualization", description: "A high-level map of a business problem mapped through the SPARC framework using Mermaid.js syntax." }
         ],
         quizzes: [
           {
@@ -47,6 +70,12 @@ To build production-grade AI systems, we follow the **SPARC framework**:
             options: ["Using more models", "Transitioning from prompting to solution architecture", "Writing better essays", "Learning Python"],
             correctAnswer: 1,
             explanation: "The handbook emphasizes transitioning from casual prompting to structured solution architecture."
+          },
+          {
+            question: "Which SPARC component focuses on implementing safety guardrails and human-in-the-loop governance?",
+            options: ["Situation", "Architecture", "Results", "Control"],
+            correctAnswer: 3,
+            explanation: "Control is the final layer of the SPARC framework, ensuring the system operates within safe and governed parameters."
           }
         ]
       }
@@ -245,11 +274,17 @@ Provide 3-5 examples of desired input †’ output pairs inside the prompt. The
             options: ["Reasoning", "Retrieval", "Role", "Response"],
             correctAnswer: 2,
             explanation: "In the RISEN framework, 'Role' defines who the AI is (e.g., 'You are a Senior Security Auditor')."
+          },
+          {
+            question: "When should you use the 'Few-Shot' pattern in a prompt?",
+            options: ["When the model needs to learn from examples of desired output", "When you want to save tokens", "When you are using a thinking model", "When you want to disable safety filters"],
+            correctAnswer: 0,
+            explanation: "Few-shot prompting provides the model with 3-5 examples of desired input-output pairs to guide its response distribution."
           }
         ]
       },
       {
-        id: "ch3",
+        id: "antigravity-factory",
         title: "3.0: Antigravity (The Factory)",
         focus: "Agent Building & Automation",
         difficulty: "Intermediate",
@@ -333,11 +368,17 @@ The ReAct (Reason + Act) framework is the foundation of most production agents:
             options: ["High API costs", "Context overflow and poor specialization", "Too much security", "Slow response time"],
             correctAnswer: 1,
             explanation: "A 'God Agent' tries to do too many tasks at once, leading to context window exhaustion and a lack of specialized accuracy."
+          },
+          {
+            question: "How does the ReAct framework handle complex objectives?",
+            options: ["By generating text only", "By synergizing reasoning and acting in an iterative loop", "By using a larger model", "By disabling external tools"],
+            correctAnswer: 1,
+            explanation: "The ReAct framework allows agents to alternate between 'Thought' (reasoning) and 'Action' (tool use) until a goal is achieved."
           }
         ]
       },
       {
-        id: "ch4",
+        id: "firebase-house",
         title: "4.0: Firebase (The House)",
         focus: "Backend, Hosting, & Data Management",
         difficulty: "Intermediate",
@@ -389,9 +430,9 @@ Vector embeddings transform text into high-dimensional coordinate space:
 > **Architect's Tip**: Treat your database as the 'World Model' for your agent. If it's not in the database, it doesn't exist for the AI.`,
         objective: "Design and implement a complete RAG pipeline: ingest documents, generate embeddings, and query with Gemini.",
         deliverables: [
-          { title: "Firestore Schema", type: "visualization", description: "Database structure with collections, documents, and vector fields." },
-          { title: "RAG Architecture Diagram", type: "text", description: "Step-by-step flow from query to grounded response." },
-          { title: "Security Rules Config", type: "code", description: "Firestore rules securing the AI data layer." }
+          { title: "Firestore Vector Schema (JSON)", type: "code", description: "JSON representation of Firestore collections with vector embedding fields." },
+          { title: "RAG Architecture Diagram (Mermaid)", type: "visualization", description: "Step-by-step flow from query to grounded response using Mermaid.js syntax." },
+          { title: "Security Rules Config", type: "code", description: "Firestore security rules ensuring principle of least privilege for AI data." }
         ],
         resources: [
           { title: "Firebase for GenAI Builders", url: "https://firebase.google.com/docs/genai", type: "doc" },
@@ -410,11 +451,17 @@ Vector embeddings transform text into high-dimensional coordinate space:
             options: ["Exact keyword matching", "Document file size", "Vector similarity search", "Alphabetical order"],
             correctAnswer: 2,
             explanation: "Semantic search uses vector similarity (often cosine distance) to find documents with similar meaning rather than just matching text."
+          },
+          {
+            question: "What happens if document chunks are too large in a RAG system?",
+            options: ["The search becomes faster", "The retrieved context may be irrelevant or bloated", "The API cost decreases", "Hallucinations are eliminated"],
+            correctAnswer: 1,
+            explanation: "Large chunks often contain multiple topics, which can dilute the relevance of the retrieved context and waste tokens."
           }
         ]
       },
       {
-        id: "ch5",
+        id: "looker-dashboard",
         title: "5.0: Looker Studio (The Dashboard)",
         focus: "Reporting & Business Intelligence",
         difficulty: "Intermediate",
@@ -486,6 +533,12 @@ A professional AI ROI report includes:
             options: ["(Tokens * Users) / Time", "(Time Saved * Hourly Rate) - (Costs + Overhead)", "Total Budget / Number of Models", "Accuracy * Speed"],
             correctAnswer: 1,
             explanation: "The handbook defines AI ROI as the value of time saved minus the token costs and integration overhead."
+          },
+          {
+            question: "When should you reserve Gemini Pro according to the Cost vs. Quality frontier?",
+            options: ["For simple classification", "For high-value, complex reasoning and large-scale synthesis", "For all tasks", "Never"],
+            correctAnswer: 1,
+            explanation: "Gemini Pro should be reserved for the 20% of tasks that require deep architectural reasoning or massive context synthesis."
           }
         ]
       }
@@ -564,11 +617,17 @@ Voice UX requires different design principles than text:
             options: ["To save battery", "To ensure natural, synchronous interaction and maintain user trust", "To reduce server costs", "To improve image quality"],
             correctAnswer: 1,
             explanation: "High latency breaks the illusion of a natural conversation. Maintaining sub-300ms latency is essential for user engagement in live multimodal sessions."
+          },
+          {
+            question: "How does Gemini Live handle human interruptions?",
+            options: ["It crashes", "It ignores the user", "It responds naturally, stopping mid-sentence to pivot", "It requires a reset"],
+            correctAnswer: 2,
+            explanation: "Gemini Live is designed for synchronous interaction, allowing it to handle interruptions naturally like a human conversation."
           }
         ]
       },
       {
-        id: "ch7",
+        id: "notebook-architect",
         title: "7.0: NotebookLM (The Knowledge Architect)",
         focus: "Source-Grounded Research",
         difficulty: "Intermediate",
@@ -642,6 +701,12 @@ The quality of NotebookLM output depends entirely on the quality of your sources
             options: ["It translates text to French", "It creates a natural, engaging podcast-style briefing from sources", "It generates music", "It edits your PDFs"],
             correctAnswer: 1,
             explanation: "Audio Overviews synthesize complex source material into a conversational podcast format, ideal for rapid onboarding."
+          },
+          {
+            question: "What is the limitation of NotebookLM's source-based reasoning?",
+            options: ["It only supports English", "It cannot access the live internet", "It has a small context window", "It is for personal use only"],
+            correctAnswer: 1,
+            explanation: "NotebookLM is architecturally isolated from the internet to ensure strict fidelity to the provided sources."
           }
         ]
       },
@@ -718,11 +783,17 @@ The 'Invisible Automation' pattern follows an event-driven architecture:
             options: ["A manual user request", "An event source like a new email or spreadsheet edit", "A weekly timer only", "A voice command"],
             correctAnswer: 1,
             explanation: "Invisible automation is event-driven, triggered by native actions within the Workspace environment."
+          },
+          {
+            question: "Which Workspace tool can be used to categorize 1000 rows of feedback using LLM custom functions?",
+            options: ["Gmail", "Slides", "Sheets", "Keep"],
+            correctAnswer: 2,
+            explanation: "Google Sheets supports custom functions via Apps Script, allowing LLMs to process data directly inside cells."
           }
         ]
       },
       {
-        id: "ch9",
+        id: "google-vids",
         title: "9.0: Google Vids (The AI Media Studio)",
         focus: "AI-powered Storytelling",
         difficulty: "Intermediate",
@@ -786,6 +857,12 @@ Effective technical communication follows a deliberate structure:
             options: ["20% vs 10%", "95% vs 10%", "50% vs 50%", "100% vs 0%"],
             correctAnswer: 1,
             explanation: "Video significantly outperforms text in retention, with viewers retaining 95% of a message compared to 10% in text format."
+          },
+          {
+            question: "What is a primary use case for Google Vids in enterprise?",
+            options: ["Live sports streaming", "Executive briefings and project updates", "Database management", "Writing code"],
+            correctAnswer: 1,
+            explanation: "Google Vids is designed for technical communication, project updates, and stakeholder briefings at scale."
           }
         ]
       },
@@ -862,6 +939,12 @@ The Labs philosophy is 'Speed of Thought to Speed of Execution':
             options: ["Slow and steady development", "Speed of thought to speed of execution", "Building for eternity", "Exclusively for mobile apps"],
             correctAnswer: 1,
             explanation: "Google Labs focuses on rapid prototyping, enabling architects to move from a concept to a functional 'transient app' in minutes."
+          },
+          {
+            question: "Which Labs tool is used to visualize agentic decision trees as interactive diagrams?",
+            options: ["Opal", "Stitch", "Flow", "Illuminate"],
+            correctAnswer: 2,
+            explanation: "Google Flow allows architects to visualize and design the logic gates and decision paths for autonomous agents."
           }
         ]
       }
@@ -872,7 +955,7 @@ The Labs philosophy is 'Speed of Thought to Speed of Execution':
     description: "Scaling intelligence to the enterprise and frontier levels.",
     chapters: [
       {
-        id: "ch11",
+        id: "agent-adk",
         title: "11.0: Agent Development Kit (ADK)",
         focus: "Multi-Agent Hierarchies",
         difficulty: "Advanced",
@@ -935,9 +1018,9 @@ Time: 8 hours of human work completed in ~4 minutes.
 > **Architect's Tip**: Avoid 'God-Models' that try to do everything. Success in the ADK is found in extreme specialization. Each agent should have exactly one job.`,
         objective: "Design and document a complete 3-tier multi-agent hierarchy for a real business problem, including state schema and failure handling.",
         deliverables: [
-          { title: "Hierarchy Architecture", type: "visualization", description: "Agent relationship diagram with roles, tools, and state flow." },
-          { title: "State Schema", type: "code", description: "Typed data schema for inter-agent state transfer." },
-          { title: "Failure Recovery Plan", type: "text", description: "Documented rollback and retry strategy for each agent node." }
+          { title: "ADK Hierarchy Map (Mermaid)", type: "visualization", description: "Multi-agent relationship diagram using Mermaid.js showing Tier 1-3 routing." },
+          { title: "Inter-Agent State Schema (TypeScript)", type: "code", description: "TypeScript interface definitions for all state transfers between worker agents." },
+          { title: "Failure Recovery Protocol", type: "code", description: "Pseudocode for the Manager agent's rollback and retry logic upon worker exception." }
         ],
         resources: [
           { title: "Google ADK Documentation", url: "https://google.github.io/adk-docs/", type: "doc" },
@@ -956,11 +1039,17 @@ Time: 8 hours of human work completed in ~4 minutes.
             options: ["To make the code look better", "To ensure reliable state transfer and prevent logical failures between specialists", "To reduce the number of agents", "To encrypt the data"],
             correctAnswer: 1,
             explanation: "Typed schemas ensure that the output of one agent is perfectly compatible with the input of the next, preventing 'broken' reasoning loops."
+          },
+          {
+            question: "What should happen if a worker agent fails in an ADK system?",
+            options: ["The entire system crashes", "The Manager rolls back to the previous valid state and retries", "The user is notified immediately", "The output is ignored"],
+            correctAnswer: 1,
+            explanation: "Robust multi-agent systems implement rollback and retry logic to recover from individual worker failures without losing global state."
           }
         ]
       },
       {
-        id: "ch12",
+        id: "vertex-ai",
         title: "12.0: Cloud & Vertex AI",
         focus: "Enterprise ML Lifecycle",
         difficulty: "Advanced",
@@ -1032,11 +1121,17 @@ Enterprise AI requires governance infrastructure:
             options: ["Model Garden", "VPC Service Controls", "Auto-Scaling", "Model Cards"],
             correctAnswer: 1,
             explanation: "VPC Service Controls provide a security perimeter for Google Cloud resources to mitigate data exfiltration risks."
+          },
+          {
+            question: "What is the primary purpose of 'Model Garden' in Vertex AI?",
+            options: ["To store image files", "To access and tune hundreds of specialized foundation models", "To manage user passwords", "To run Python scripts"],
+            correctAnswer: 1,
+            explanation: "Model Garden is an enterprise-grade repository for discovering and deploying frontier models and specialized vertical adapters."
           }
         ]
       },
       {
-        id: "ch13",
+        id: "developer-workbench",
         title: "13.0: Developer Tools (The Workbench)",
         focus: "Android Studio & Code Assist",
         difficulty: "Advanced",
@@ -1106,6 +1201,12 @@ AI tooling transforms the development lifecycle:
             options: ["5-10%", "30-55%", "90-100%", "No reduction"],
             correctAnswer: 1,
             explanation: "AI Code Assist significantly reduces repetitive tasks, with developers reporting a 30-55% time saving on boilerplate code."
+          },
+          {
+            question: "How does AI integration in Android Studio help with accessibility?",
+            options: ["It makes the phone louder", "It automatically flags accessibility violations and suggests code fixes", "It changes the screen colors", "It disables complex animations"],
+            correctAnswer: 1,
+            explanation: "The workbench can audit UI layouts in real-time to identify WCAG violations and provide corrective idiomatic code."
           }
         ]
       },
@@ -1140,13 +1241,21 @@ Architects can now control the intensity of the reasoning process through the **
 
 ---
 
-### 3. External Frontiers & Community Logic
+### 3. Theory: Chain-of-Thought (CoT) vs. Reasoning Traces
+Standard CoT uses few-shot prompts to *encourage* linear thinking. Gemini 3's Reasoning Traces are *architecturally mandatory* steps:
+1. **Hypothesis Generation**: The model proposes multiple paths toward a solution.
+2. **Path Verification**: Each path is simulated and evaluated for logical consistency.
+3. **Trace Synthesis**: The final user output is generated based only on the most consistent trace.
+
+---
+
+### 4. External Frontiers & Community Logic
 Stay at the bleeding edge by following these resources:
 - **GitHub Repository**: [Gemini Frontier Projects](https://github.com/google-gemini)
 - **Deep Research**: [Gemini 2.0 Thinking Capabilities](https://deepmind.google/technologies/gemini/2-0/)
 - **Live Benchmarks**: [LMSYS Chatbot Arena (Gemini Performance)](https://chat.lmsys.org/?leaderboard)
 
-### 4. Verification & Humanity's Last Exam
+### 5. Verification & Humanity's Last Exam
 The benchmark for Gemini 3 isn't common knowledge; it is the **unsolved frontier**. 
 - **The Objective**: Use Gemini 3 to solve a logical paradox that standard models fail to comprehend.
 - **The Deliverable**: A complete Reasoning Trace that proves the logical derivation.
@@ -1174,6 +1283,12 @@ The benchmark for Gemini 3 isn't common knowledge; it is the **unsolved frontier
             options: ["It is faster", "It involves deliberate, slow-process reasoning traces to solve complex logic", "It uses more memory", "It only works for math"],
             correctAnswer: 1,
             explanation: "System 2 reasoning (Thinking) involves a deliberate, non-linear reasoning process that audits its own logic before outputting a response."
+          },
+          {
+            question: "What is the 'Thinking Budget' in frontier models?",
+            options: ["The cost of the API key", "A tunable compute allocation that determines how much 'thinking' the model does", "The user's monthly spending limit", "The total number of parameters"],
+            correctAnswer: 1,
+            explanation: "The Thinking Budget allows architects to allocate more compute time for the model to generate deep reasoning traces for difficult paradoxes."
           }
         ]
       }
