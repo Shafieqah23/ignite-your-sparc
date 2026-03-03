@@ -11,6 +11,19 @@ export interface LabDeliverable {
   description: string;
 }
 
+export interface ResourceLink {
+  title: string;
+  url: string;
+  type: 'paper' | 'doc' | 'video' | 'slide';
+}
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctAnswer: number; // index of options
+  explanation: string;
+}
+
 export interface Chapter {
   id: string;
   title: string;
@@ -23,6 +36,8 @@ export interface Chapter {
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
   estimatedTime?: string; // e.g., "15 mins"
   videoUrl?: string | string[]; // single or multiple YouTube embed URLs
+  resources?: ResourceLink[];
+  quizzes?: QuizQuestion[];
 }
 
 export interface Part {

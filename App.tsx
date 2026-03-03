@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Sidebar from './components/Sidebar';
 import { LabRunner } from './components/Labs';
 import Leaderboard from './components/Leaderboard';
+import Quiz from './components/Quiz';
 import { HANDBOOK_DATA } from './constants';
 import { Chapter } from './types';
 import {
@@ -21,7 +22,10 @@ import {
   Award,
   ChevronRight,
   Menu,
-  Info
+  Info,
+  ExternalLink,
+  Presentation,
+  FileText
 } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -32,7 +36,7 @@ const App: React.FC = () => {
     const saved = localStorage.getItem('sparc_total_xp');
     return saved ? parseInt(saved) : 0;
   });
-  const [viewMode, setViewMode] = useState<'reading' | 'lab' | 'leaderboard'>('reading');
+  const [viewMode, setViewMode] = useState<'reading' | 'lab' | 'leaderboard' | 'quiz'>('reading');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   useEffect(() => {
@@ -134,6 +138,7 @@ const App: React.FC = () => {
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               className="p-2 hover:bg-gray-100 transition-colors text-[#3b82f6]"
+              title={isSidebarOpen ? "Close Sidebar" : "Open Sidebar"}
             >
               <Menu size={20} />
             </button>
@@ -214,18 +219,28 @@ const App: React.FC = () => {
               {/* Controls Header */}
               <div className="bg-white border-b border-[#e2e8f0] px-8 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setViewMode('reading')}
-                    className={`px-4 py-2 text-sm font-bold border-b-2 transition-all ${viewMode === 'reading' ? 'border-[#1c1d1f] text-[#1c1d1f]' : 'border-transparent text-[#64748b] hover:text-[#1c1d1f]'}`}
-                  >
-                    Lecture
-                  </button>
+                  {currentChapter.id !== 'intro' && (
+                    <button
+                      onClick={() => setViewMode('reading')}
+                      className={`px-4 py-2 text-sm font-bold border-b-2 transition-all ${viewMode === 'reading' ? 'border-[#1c1d1f] text-[#1c1d1f]' : 'border-transparent text-[#64748b] hover:text-[#1c1d1f]'}`}
+                    >
+                      Lecture
+                    </button>
+                  )}
                   {currentChapter.id !== 'intro' && (
                     <button
                       onClick={() => setViewMode('lab')}
                       className={`px-4 py-2 text-sm font-bold border-b-2 transition-all ${viewMode === 'lab' ? 'border-[#1c1d1f] text-[#1c1d1f]' : 'border-transparent text-[#64748b] hover:text-[#1c1d1f]'}`}
                     >
                       Assignment
+                    </button>
+                  )}
+                  {currentChapter.quizzes && currentChapter.quizzes.length > 0 && currentChapter.id !== 'intro' && (
+                    <button
+                      onClick={() => setViewMode('quiz')}
+                      className={`px-4 py-2 text-sm font-bold border-b-2 transition-all ${viewMode === 'quiz' ? 'border-[#1c1d1f] text-[#1c1d1f]' : 'border-transparent text-[#64748b] hover:text-[#1c1d1f]'}`}
+                    >
+                      Knowledge Quiz
                     </button>
                   )}
                 </div>
@@ -343,15 +358,70 @@ const App: React.FC = () => {
                     </section>
 
                     {currentChapter.id !== 'intro' && (
-                      <div className="pt-12 border-t border-[#e2e8f0] flex justify-center">
+                      <div className="pt-12 border-t border-[#e2e8f0] flex flex-col md:flex-row items-center justify-center gap-6">
                         <button
                           onClick={() => setViewMode('lab')}
-                          className="udemy-button-primary flex items-center gap-3 bg-[#1c1d1f] text-white hover:bg-black"
+                          className="udemy-button-primary flex items-center gap-3 bg-[#1c1d1f] text-white hover:bg-black w-full md:w-auto justify-center"
                         >
                           Continue to Assignment <ArrowRight size={20} />
                         </button>
+                        {currentChapter.quizzes && currentChapter.quizzes.length > 0 && (
+                          <button
+                            onClick={() => setViewMode('quiz')}
+                            className="flex items-center gap-3 px-8 py-4 border-2 border-[#1c1d1f] font-bold text-[#1c1d1f] hover:bg-[#1c1d1f] hover:text-white transition-all w-full md:w-auto justify-center"
+                          >
+                            Knowledge Check <Zap size={20} />
+                          </button>
+                        )}
                       </div>
                     )}
+
+                    {/* Resources Section */}
+                    {currentChapter.resources && currentChapter.resources.length > 0 && (
+                      <div className="mt-16 pt-12 border-t border-[#e2e8f0]">
+                        <h4 className="text-sm font-bold text-[#1c1d1f] uppercase tracking-widest mb-8 flex items-center gap-2">
+                          <BookOpen size={18} className="text-[#3b82f6]" /> Curated Learning Resources
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          {currentChapter.resources.map((resource, idx) => (
+                            <a
+                              key={idx}
+                              href={resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group block p-5 border border-[#e2e8f0] bg-white hover:border-[#3b82f6] transition-all hover:shadow-md"
+                            >
+                              <div className="flex items-start gap-4">
+                                <div className="h-10 w-10 bg-[#f8fafc] flex items-center justify-center border border-[#e2e8f0] group-hover:bg-[#3b82f6] group-hover:text-white transition-colors">
+                                  {resource.type === 'paper' && <FileText size={20} />}
+                                  {resource.type === 'slide' && <Presentation size={20} />}
+                                  {resource.type === 'video' && <Play size={20} />}
+                                  {resource.type === 'doc' && <ExternalLink size={20} />}
+                                </div>
+                                <div className="flex-1">
+                                  <h5 className="font-bold text-sm text-[#1c1d1f] group-hover:text-[#3b82f6] transition-colors mb-1 line-clamp-1">{resource.title}</h5>
+                                  <span className="text-[10px] font-bold text-[#64748b] uppercase tracking-widest">{resource.type}</span>
+                                </div>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : viewMode === 'quiz' ? (
+                  <div className="max-w-2xl mx-auto py-10">
+                    <Quiz
+                      questions={currentChapter.quizzes || []}
+                      onComplete={(score) => {
+                        const baseXP = score * 200;
+                        setTotalXp(prev => prev + baseXP);
+                        setViewMode('reading');
+                        // Proactively scroll to top
+                        const mainContent = document.querySelector('main');
+                        if (mainContent) mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    />
                   </div>
                 ) : (
                   <div className="space-y-12">
@@ -417,7 +487,7 @@ const App: React.FC = () => {
                       onClick={() => navigateToChapter(nextChapter.id)}
                       className="udemy-button-primary flex items-center gap-3 bg-[#1c1d1f] text-white hover:bg-black transition-all"
                     >
-                      Next Lecture <ArrowRight size={20} />
+                      {currentChapter.id === 'intro' ? 'Ignite your Sparc' : 'Next Lecture'} <ArrowRight size={20} />
                     </button>
                   ) : (
                     <div className="flex items-center gap-3 text-[#94a3b8] font-bold italic text-sm">
@@ -437,7 +507,14 @@ const App: React.FC = () => {
 export default App;
 
 export const SparcLogo: React.FC<{ size?: number, cinematic?: boolean }> = ({ size = 24 }) => (
-  <div className="flex items-center justify-center" style={{ width: size, height: size }}>
-    <img src="/assets/sparc_logo.png" alt="SPARC Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+  <div
+    className="flex items-center justify-center pointer-events-none"
+    style={{ width: `${size}px`, height: `${size}px` }}
+  >
+    <img
+      src="/assets/sparc_logo.png"
+      alt="SPARC Logo"
+      className="w-full h-full object-contain"
+    />
   </div>
 );

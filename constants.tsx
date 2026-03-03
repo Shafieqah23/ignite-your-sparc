@@ -14,9 +14,31 @@ export const HANDBOOK_DATA: Part[] = [
         estimatedTime: "5 mins",
         lore: "Transitioning from prompting to solution architecture.",
         videoUrl: "/assets/welcome.mp4",
-        readingContent: ``,
-        objective: "",
-        deliverables: []
+        readingContent: `## Your Journey Begins Here
+
+Welcome to the SPARC Academy. You are about to transition from a casual AI user to a professional **Solution Architect**. 
+
+In the Google House, we don't just 'chat' with models; we engineer ecosystems. This handbook is your blueprint for mastering the most advanced reasoning engines on the planet.
+
+![The SPARC Methodology](/assets/sparc_methodology.png)`,
+        objective: "Understand the transition from generative chat to structural reasoning and the SPARC methodology.",
+        deliverables: [
+          { title: "Architect Mindset Audit", type: "text", description: "Self-assessment of current AI proficiency and goals." }
+        ],
+        quizzes: [
+          {
+            question: "What does the 'A' in the SPARC methodology stand for?",
+            options: ["Artificial", "Automate", "Architecture", "Analyze"],
+            correctAnswer: 1,
+            explanation: "In the SPARC framework, 'Automate' refers to building agentic loops that execute tasks without manual oversight."
+          },
+          {
+            question: "According to the handbook, what is the primary shift in the 'Google House'?",
+            options: ["Using more models", "Transitioning from prompting to solution architecture", "Writing better essays", "Learning Python"],
+            correctAnswer: 1,
+            explanation: "The handbook emphasizes transitioning from casual prompting to structured solution architecture."
+          }
+        ]
       }
 
     ]
@@ -104,6 +126,31 @@ Gemini is built on the **Transformer architecture** with key innovations:
           { title: "Architecture Blueprint (JSON)", type: "code", description: "A structured map of the reasoning process with model selection justification." },
           { title: "Multimodal Analysis Report", type: "text", description: "Cross-domain synthesis of findings from at least 3 modalities." },
           { title: "Anti-Hallucination Strategy", type: "text", description: "A documented grounding strategy for your use case." }
+        ],
+        resources: [
+          { title: "Gemini 1.5 Technical Report", url: "https://arxiv.org/abs/2403.05530", type: "paper" },
+          { title: "Multimodal Prompting Guide", url: "https://ai.google.dev/gemini-api/docs/multimodal-prompting", type: "doc" },
+          { title: "Google AI Studio Quickstart", url: "https://aistudio.google.com/", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "What makes Gemini 'natively' multimodal?",
+            options: ["It uses wrappers for images", "It was built from the ground up to understand text, code, audio, and video", "It translates all data into text first", "It only supports two data types"],
+            correctAnswer: 1,
+            explanation: "Gemini is natively multimodal, meaning it doesn't rely on separate wrappers to process different data types; it understands them simultaneously."
+          },
+          {
+            question: "Which model is optimized for speed and high-frequency tasks?",
+            options: ["Gemini Pro", "Gemini Ultra", "Gemini Flash", "Gemini 1.0"],
+            correctAnswer: 2,
+            explanation: "Gemini Flash is specifically optimized for speed, cost-efficiency, and tasks requiring high frequency."
+          },
+          {
+            question: "What is the primary benefit of a 2M token context window?",
+            options: ["Faster response time", "Ability to process entire codebases or long videos in one go", "Lower API costs", "Better image generation"],
+            correctAnswer: 1,
+            explanation: "A massive context window allows for 'Zero-Shot Learning at Scale,' enabling the model to reason across entire libraries or hours of video."
+          }
         ]
       },
       {
@@ -170,6 +217,25 @@ Provide 3-5 examples of desired input †’ output pairs inside the prompt. The
           { title: "System Prompt", type: "code", description: "Hardened instructions using the RISEN framework." },
           { title: "Edge Case Report", type: "text", description: "Results from 10 adversarial test cases." },
           { title: "Parameter Log", type: "text", description: "Documented temperature and safety settings with rationale." }
+        ],
+        resources: [
+          { title: "AI Studio Official Documentation", url: "https://ai.google.dev/gemini-api/docs/ai-studio", type: "doc" },
+          { title: "System Instructions Deep Dive", url: "https://ai.google.dev/gemini-api/docs/system-instructions", type: "video" },
+          { title: "Advanced Prompting Gallery", url: "https://ai.google.dev/gemini-api/docs/prompting-strategies", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "Which parameter controls the balance between determinism and creativity?",
+            options: ["Top-P", "Temperature", "Safety Settings", "Top-K"],
+            correctAnswer: 1,
+            explanation: "Temperature governs the randomness of the model's output. Lower values make it more deterministic, while higher values increase creativity."
+          },
+          {
+            question: "What does the 'R' in the RISEN framework stand for?",
+            options: ["Reasoning", "Retrieval", "Role", "Response"],
+            correctAnswer: 2,
+            explanation: "In the RISEN framework, 'Role' defines who the AI is (e.g., 'You are a Senior Security Auditor')."
+          }
         ]
       },
       {
@@ -239,6 +305,25 @@ The ReAct (Reason + Act) framework is the foundation of most production agents:
           { title: "Agent Workflow Config", type: "code", description: "Complete agent definition with tools, triggers, and memory." },
           { title: "T-R-A Trace Log", type: "text", description: "Step-by-step log of one complete agent execution cycle." },
           { title: "Anti-Pattern Audit", type: "text", description: "Self-assessment identifying any God Agent or loop risks." }
+        ],
+        resources: [
+          { title: "Building Effective Agents", url: "https://blog.google/technology/ai/google-gemini-ai-agents/", type: "doc" },
+          { title: "ReAct: Reasoning and Acting in LLMs", url: "https://arxiv.org/abs/2210.03629", type: "paper" },
+          { title: "Function Calling in Gemini", url: "https://ai.google.dev/gemini-api/docs/function-calling", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "What does the 'T' in the T-R-A state machine stand for?",
+            options: ["Thought", "Trigger", "Task", "Trace"],
+            correctAnswer: 1,
+            explanation: "The T-R-A cycle starts with a 'Trigger,' such as a file upload or a webhook event."
+          },
+          {
+            question: "Which framework is the foundation for most production agents?",
+            options: ["MVC", "REST", "ReAct", "GraphQL"],
+            correctAnswer: 2,
+            explanation: "The ReAct (Reason + Act) framework is the standard for building autonomous agents that can think and take actions based on their observations."
+          }
         ]
       },
       {
@@ -297,6 +382,25 @@ Vector embeddings transform text into high-dimensional coordinate space:
           { title: "Firestore Schema", type: "visualization", description: "Database structure with collections, documents, and vector fields." },
           { title: "RAG Architecture Diagram", type: "text", description: "Step-by-step flow from query to grounded response." },
           { title: "Security Rules Config", type: "code", description: "Firestore rules securing the AI data layer." }
+        ],
+        resources: [
+          { title: "Firebase for GenAI Builders", url: "https://firebase.google.com/docs/genai", type: "doc" },
+          { title: "Vector Search on Firestore", url: "https://firebase.google.com/docs/firestore/vector-search", type: "doc" },
+          { title: "Building RAG with Firebase", url: "https://firebase.google.com/docs/genai/rag", type: "video" }
+        ],
+        quizzes: [
+          {
+            question: "What is the recommended token size for RAG chunking?",
+            options: ["10-50 tokens", "100-200 tokens", "256-512 tokens", "2000+ tokens"],
+            correctAnswer: 2,
+            explanation: "Chunking documents into 256-512 token segments provides the optimal balance of granularity and context for retrieval."
+          },
+          {
+            question: "What is 'Semantic Search' primarily based on?",
+            options: ["Exact keyword matching", "Document file size", "Vector similarity search", "Alphabetical order"],
+            correctAnswer: 2,
+            explanation: "Semantic search uses vector similarity (often cosine distance) to find documents with similar meaning rather than just matching text."
+          }
         ]
       },
       {
@@ -354,6 +458,19 @@ A professional AI ROI report includes:
           { title: "Looker Dashboard Config", type: "visualization", description: "Dashboard with all 5 core AI performance metrics." },
           { title: "ROI Calculation Report", type: "text", description: "Documented 90-day AI ROI with baseline and post-AI comparison." },
           { title: "Model Allocation Policy", type: "text", description: "Documented strategy for Flash vs Pro task allocation." }
+        ],
+        resources: [
+          { title: "Visualizing Data with Looker Studio", url: "https://support.google.com/looker-studio/answer/6283323", type: "doc" },
+          { title: "AI Performance Benchmarking", url: "https://cloud.google.com/looker/docs/intro", type: "doc" },
+          { title: "Looker Studio Template Gallery", url: "https://lookerstudio.google.com/gallery", type: "slide" }
+        ],
+        quizzes: [
+          {
+            question: "Which model should be used for 80% of high-frequency tasks to optimize cost?",
+            options: ["Gemini Pro", "Gemini Ultra", "Gemini Flash", "Gemini 1.5"],
+            correctAnswer: 2,
+            explanation: "Gemini Flash is designed for speed and cost-efficiency, making it ideal for the majority of high-frequency tasks."
+          }
         ]
       }
     ]
@@ -413,6 +530,19 @@ Voice UX requires different design principles than text:
           { title: "Conversation Design Doc", type: "text", description: "System instructions optimized for voice-first interaction with brevity constraints." },
           { title: "Session Transcript", type: "text", description: "Annotated transcript of a live session with latency observations." },
           { title: "Field Use Case Report", type: "text", description: "Industrial use case analysis with ROI projection." }
+        ],
+        resources: [
+          { title: "Gemini Live: Technical Overview", url: "https://deepmind.google/technologies/gemini/live/", type: "doc" },
+          { title: "Conversational Design Guidelines", url: "https://developers.google.com/assistant/conversational/design", type: "doc" },
+          { title: "Real-Time Voice AI Research", url: "https://arxiv.org/abs/2306.02858", type: "paper" }
+        ],
+        quizzes: [
+          {
+            question: "What is the recommended maximum length for voice-first AI responses?",
+            options: ["1 sentence", "3 sentences", "5 sentences", "As long as needed"],
+            correctAnswer: 1,
+            explanation: "Brevity is key in voice UX; responses should generally be under 3 sentences to keep the user engaged and reduce cognitive load."
+          }
         ]
       },
       {
@@ -472,6 +602,19 @@ The quality of NotebookLM output depends entirely on the quality of your sources
           { title: "Source Corpus Map", type: "text", description: "List of 8+ sources with quality tier classification." },
           { title: "Synthesis Report", type: "text", description: "Key findings with embedded citations from the corpus." },
           { title: "Audio Overview", type: "text", description: "Generated podcast-style audio briefing on the subject (link or description)." }
+        ],
+        resources: [
+          { title: "NotebookLM Official Page", url: "https://notebooklm.google/", type: "doc" },
+          { title: "Source-Based AI Prompting Guide", url: "https://blog.google/technology/ai/notebooklm-google-docs-drive/", type: "doc" },
+          { title: "Grounded Language Generation Research", url: "https://arxiv.org/abs/2302.00083", type: "paper" }
+        ],
+        quizzes: [
+          {
+            question: "Which feature of NotebookLM allows for structurally impossible hallucinations?",
+            options: ["Large context window", "Internet search grounding", "Mandatory source citations", "Self-correction loops"],
+            correctAnswer: 2,
+            explanation: "NotebookLM requires every claim to be backed by a specific citation from the provided sources, making independent fabrication architecturally impossible."
+          }
         ]
       },
       {
@@ -529,6 +672,19 @@ The 'Invisible Automation' pattern follows an event-driven architecture:
           { title: "Apps Script Code", type: "code", description: "Complete automation script with Gemini API integration." },
           { title: "Automation Flow Diagram", type: "visualization", description: "Event-driven architecture showing trigger, AI step, and output." },
           { title: "Test Output", type: "text", description: "Sample AI-generated briefing from the automation." }
+        ],
+        resources: [
+          { title: "Google Apps Script Documentation", url: "https://developers.google.com/apps-script/overview", type: "doc" },
+          { title: "Gemini in Apps Script Guide", url: "https://developers.google.com/apps-script/guides/gemini", type: "doc" },
+          { title: "Workspace AI Solutions", url: "https://workspace.google.com/solutions/ai/", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "What is the primary bridge between no-code Workspace tools and programmatic control?",
+            options: ["Python", "Apps Script", "Cloud Functions", "BigQuery"],
+            correctAnswer: 1,
+            explanation: "Apps Script is the native scripting language for Google Workspace, enabling deep integration and automation across Gmail, Docs, and Sheets."
+          }
         ]
       },
       {
@@ -579,6 +735,18 @@ Effective technical communication follows a deliberate structure:
           { title: "Narrative Script", type: "text", description: "4-part video script (Hook, Problem, Solution, Result) with scene descriptions." },
           { title: "Vids Storyboard", type: "video", description: "Exported video presentation using Google Vids." },
           { title: "Stakeholder Brief", type: "text", description: "1-page executive summary designed to accompany the video." }
+        ],
+        resources: [
+          { title: "Google Vids for Enterprise", url: "https://workspace.google.com/products/vids/", type: "doc" },
+          { title: "Multimedia Learning Theory", url: "https://www.cambridge.org/core/books/cambridge-handbook-of-multimedia-learning/", type: "paper" }
+        ],
+        quizzes: [
+          {
+            question: "Which of these is NOT a core feature of Google Vids?",
+            options: ["Automatic Storyboarding", "AI Voiceover Generation", "3D Game Engine Integration", "Dynamic Scene Assembly"],
+            correctAnswer: 2,
+            explanation: "While Vids is powerful for video production, it does not currently integrate a 3D game engine."
+          }
         ]
       },
       {
@@ -637,6 +805,18 @@ The Labs philosophy is 'Speed of Thought to Speed of Execution':
           { title: "Stitch UI Prototype", type: "image", description: "Exported Stitch mockup showing the core user workflow." },
           { title: "Flow Logic Diagram", type: "visualization", description: "Agent decision tree built in Google Flow." },
           { title: "Opal App Demo", type: "text", description: "Description of the transient app built, its use case, and its impact." }
+        ],
+        resources: [
+          { title: "Google Labs Portal", url: "https://labs.google/", type: "doc" },
+          { title: "Experimental AI Tools Blog", url: "https://blog.google/technology/research/", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "When should you graduate from a Labs tool (transient app) to a full Firebase architecture?",
+            options: ["Immediately after creation", "When the tool earns its permanence and requires daily use", "Never", "When you have more data"],
+            correctAnswer: 1,
+            explanation: "Graduate to permanent infrastructure only when a tool proves its long-term value and requires maintenance, DevOps, and scaling."
+          }
         ]
       }
     ]
@@ -712,6 +892,19 @@ Time: 8 hours of human work completed in ~4 minutes.
           { title: "Hierarchy Architecture", type: "visualization", description: "Agent relationship diagram with roles, tools, and state flow." },
           { title: "State Schema", type: "code", description: "Typed data schema for inter-agent state transfer." },
           { title: "Failure Recovery Plan", type: "text", description: "Documented rollback and retry strategy for each agent node." }
+        ],
+        resources: [
+          { title: "Google ADK Documentation", url: "https://google.github.io/adk-docs/", type: "doc" },
+          { title: "Agentic Collaboration Patterns", url: "https://deepmind.google/technologies/gemini/agents/", type: "video" },
+          { title: "Self-Organizing Agent Frameworks", url: "https://arxiv.org/abs/2308.10848", type: "paper" }
+        ],
+        quizzes: [
+          {
+            question: "In a multi-agent hierarchy, what is the role of the 'Manager Agent'?",
+            options: ["Performs all data cleaning", "Deconstructs objectives and handles state routing", "Validates final outputs", "Writes unit tests"],
+            correctAnswer: 1,
+            explanation: "The Manager Agent is responsible for decomposing high-level objectives into sub-tasks and routing them to specialized worker agents."
+          }
         ]
       },
       {
@@ -769,6 +962,19 @@ Enterprise AI requires governance infrastructure:
           { title: "MLOps Architecture", type: "visualization", description: "End-to-end pipeline from data ingestion to monitoring." },
           { title: "Fine-Tuning Proposal", type: "text", description: "Budget, dataset requirements, and expected accuracy improvement." },
           { title: "Governance Policy", type: "text", description: "IAM structure, audit log configuration, and model card template." }
+        ],
+        resources: [
+          { title: "Vertex AI Hub", url: "https://cloud.google.com/vertex-ai", type: "doc" },
+          { title: "Scaling Generative AI for Enterprise", url: "https://cloud.google.com/vertex-ai/docs/generative-ai/learn/overview", type: "doc" },
+          { title: "Enterprise AI Governance Guide", url: "https://cloud.google.com/vertex-ai/docs/governance", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "When should you consider fine-tuning over prompt engineering?",
+            options: ["When API costs are too low", "When prompt engineering doesn't achieve >95% accuracy on domain-specific tasks", "When you have 5 labeled examples", "Always"],
+            correctAnswer: 1,
+            explanation: "Fine-tuning is recommended when high-fidelity domain accuracy cannot be achieved through prompt engineering alone, typically requiring hundreds or thousands of high-quality examples."
+          }
         ]
       },
       {
@@ -825,6 +1031,18 @@ AI tooling transforms the development lifecycle:
           { title: "Refactored Code", type: "code", description: "Optimized function with documented performance improvements." },
           { title: "Test Suite", type: "code", description: "Generated unit tests with reasoning for each edge case covered." },
           { title: "Codebase Audit Report", type: "text", description: "Summary of dead code, security flags, and architectural recommendations." }
+        ],
+        resources: [
+          { title: "Gemini Code Assist for Enterprise", url: "https://cloud.google.com/code-assist", type: "doc" },
+          { title: "AI in Android Studio", url: "https://developer.android.com/studio/preview/gemini", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "Which feature of AI Code Assist helps in understanding cross-file relationships?",
+            options: ["Autocomplete", "Syntax Highlighting", "Full-Repo Reasoning", "Code Formatting"],
+            correctAnswer: 2,
+            explanation: "Full-Repo Reasoning allows the AI to understand the entire repository, enabling it to answer complex architectural questions and identify cross-file dependencies."
+          }
         ]
       },
       {
@@ -871,6 +1089,19 @@ The benchmark for Gemini 3 isn't common knowledge; it is the **unsolved frontier
         deliverables: [
           { title: "Reasoning Trace (Log)", type: "text", description: "The full train-of-thought derivation." },
           { title: "Proof of Logic", type: "code", description: "Formal verification of the solution." }
+        ],
+        resources: [
+          { title: "Gemini 2.0 Thinking Capabilities", url: "https://deepmind.google/technologies/gemini/2-0/", type: "doc" },
+          { title: "LMSYS Chatbot Arena Leaderboard", url: "https://chat.lmsys.org/?leaderboard", type: "doc" },
+          { title: "Google Gemini Frontier Projects", url: "https://github.com/google-gemini", type: "doc" }
+        ],
+        quizzes: [
+          {
+            question: "What are 'Thinking Tokens' in the Gemini 3 series?",
+            options: ["A new form of cryptocurrency", "A hidden reasoning process that happens before the final output", "Tokens used for image generation", "Tokens used for high-speed API access"],
+            correctAnswer: 1,
+            explanation: "Thinking Tokens allow the model to hiddenly reason through complex problems, test hypotheses, and self-correct before presenting the final answer."
+          }
         ]
       }
     ]
