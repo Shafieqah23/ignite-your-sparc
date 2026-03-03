@@ -20,6 +20,16 @@ Welcome to the SPARC Academy. You are about to transition from a casual AI user 
 
 In the Google House, we don't just 'chat' with models; we engineer ecosystems. This handbook is your blueprint for mastering the most advanced reasoning engines on the planet.
 
+### The SPARC Methodology
+
+To build production-grade AI systems, we follow the **SPARC framework**:
+
+1. **S - Situation**: Establish the full project context, technical constraints, and organizational goals. Without a clear situation, AI reasoning lacks a 'north star.'
+2. **P - Problem**: Identify high-value, specific problems that are uniquely solvable by Generative AI. Focus on bottlenecks where reasoning, not just retrieval, is required.
+3. **A - Architecture**: Design the reasoning flows. This includes selecting the right model tiers (Pro vs. Flash), designing system instructions, and mapping multi-agent interactions.
+4. **R - Results**: Define and measure success. Move beyond 'vibes' to technical KPIs, business ROI, and latency/cost benchmarks.
+5. **C - Control**: Implement the governance layer. This involves safety guardrails, human-in-the-loop validation, and continuous MLOps monitoring.
+
 ![The SPARC Methodology](/assets/sparc_methodology.png)`,
         objective: "Understand the transition from generative chat to structural reasoning and the SPARC methodology.",
         deliverables: [
@@ -154,7 +164,7 @@ Gemini is built on the **Transformer architecture** with key innovations:
         ]
       },
       {
-        id: "ch2",
+        id: "image-gen",
         title: "2.0: AI Studio (The Sandbox)",
         focus: "Prompt Engineering & Prototyping",
         difficulty: "Beginner",
@@ -313,16 +323,16 @@ The ReAct (Reason + Act) framework is the foundation of most production agents:
         ],
         quizzes: [
           {
-            question: "What does the 'T' in the T-R-A state machine stand for?",
-            options: ["Thought", "Trigger", "Task", "Trace"],
+            question: "What does the 'R' in the T-R-A state machine stand for?",
+            options: ["Response", "Reasoning", "Retrieval", "Routing"],
             correctAnswer: 1,
-            explanation: "The T-R-A cycle starts with a 'Trigger,' such as a file upload or a webhook event."
+            explanation: "In the T-R-A cycle, 'Reasoning' is the phase where the AI evaluates the trigger and plans its next action."
           },
           {
-            question: "Which framework is the foundation for most production agents?",
-            options: ["MVC", "REST", "ReAct", "GraphQL"],
-            correctAnswer: 2,
-            explanation: "The ReAct (Reason + Act) framework is the standard for building autonomous agents that can think and take actions based on their observations."
+            question: "What is the risk of a 'God Agent' in architectural design?",
+            options: ["High API costs", "Context overflow and poor specialization", "Too much security", "Slow response time"],
+            correctAnswer: 1,
+            explanation: "A 'God Agent' tries to do too many tasks at once, leading to context window exhaustion and a lack of specialized accuracy."
           }
         ]
       },
@@ -470,6 +480,12 @@ A professional AI ROI report includes:
             options: ["Gemini Pro", "Gemini Ultra", "Gemini Flash", "Gemini 1.5"],
             correctAnswer: 2,
             explanation: "Gemini Flash is designed for speed and cost-efficiency, making it ideal for the majority of high-frequency tasks."
+          },
+          {
+            question: "What are the components of the AI ROI formula mentioned in the handbook?",
+            options: ["(Tokens * Users) / Time", "(Time Saved * Hourly Rate) - (Costs + Overhead)", "Total Budget / Number of Models", "Accuracy * Speed"],
+            correctAnswer: 1,
+            explanation: "The handbook defines AI ROI as the value of time saved minus the token costs and integration overhead."
           }
         ]
       }
@@ -480,7 +496,7 @@ A professional AI ROI report includes:
     description: "Bridging text, voice, vision, and experimental frontiers.",
     chapters: [
       {
-        id: "ch6",
+        id: "gemini-live",
         title: "6.0: Gemini Live (Voice & Vision)",
         focus: "Real-time Interaction",
         difficulty: "Intermediate",
@@ -542,6 +558,12 @@ Voice UX requires different design principles than text:
             options: ["1 sentence", "3 sentences", "5 sentences", "As long as needed"],
             correctAnswer: 1,
             explanation: "Brevity is key in voice UX; responses should generally be under 3 sentences to keep the user engaged and reduce cognitive load."
+          },
+          {
+            question: "Why is sub-300ms latency critical for Gemini Live?",
+            options: ["To save battery", "To ensure natural, synchronous interaction and maintain user trust", "To reduce server costs", "To improve image quality"],
+            correctAnswer: 1,
+            explanation: "High latency breaks the illusion of a natural conversation. Maintaining sub-300ms latency is essential for user engagement in live multimodal sessions."
           }
         ]
       },
@@ -614,11 +636,17 @@ The quality of NotebookLM output depends entirely on the quality of your sources
             options: ["Large context window", "Internet search grounding", "Mandatory source citations", "Self-correction loops"],
             correctAnswer: 2,
             explanation: "NotebookLM requires every claim to be backed by a specific citation from the provided sources, making independent fabrication architecturally impossible."
+          },
+          {
+            question: "What is the primary benefit of the 'Audio Overview' feature in NotebookLM?",
+            options: ["It translates text to French", "It creates a natural, engaging podcast-style briefing from sources", "It generates music", "It edits your PDFs"],
+            correctAnswer: 1,
+            explanation: "Audio Overviews synthesize complex source material into a conversational podcast format, ideal for rapid onboarding."
           }
         ]
       },
       {
-        id: "ch8",
+        id: "workspace-studio",
         title: "8.0: Workspace Studio (Native Automation)",
         focus: "No-code Agentic Flows",
         difficulty: "Intermediate",
@@ -684,6 +712,12 @@ The 'Invisible Automation' pattern follows an event-driven architecture:
             options: ["Python", "Apps Script", "Cloud Functions", "BigQuery"],
             correctAnswer: 1,
             explanation: "Apps Script is the native scripting language for Google Workspace, enabling deep integration and automation across Gmail, Docs, and Sheets."
+          },
+          {
+            question: "In the 'Invisible Automation' pattern, what typically triggers the AI processing?",
+            options: ["A manual user request", "An event source like a new email or spreadsheet edit", "A weekly timer only", "A voice command"],
+            correctAnswer: 1,
+            explanation: "Invisible automation is event-driven, triggered by native actions within the Workspace environment."
           }
         ]
       },
@@ -746,11 +780,17 @@ Effective technical communication follows a deliberate structure:
             options: ["Automatic Storyboarding", "AI Voiceover Generation", "3D Game Engine Integration", "Dynamic Scene Assembly"],
             correctAnswer: 2,
             explanation: "While Vids is powerful for video production, it does not currently integrate a 3D game engine."
+          },
+          {
+            question: "According to multimedia learning theory, how much more information do viewers retain from video vs text?",
+            options: ["20% vs 10%", "95% vs 10%", "50% vs 50%", "100% vs 0%"],
+            correctAnswer: 1,
+            explanation: "Video significantly outperforms text in retention, with viewers retaining 95% of a message compared to 10% in text format."
           }
         ]
       },
       {
-        id: "ch10",
+        id: "google-labs",
         title: "10.0: Google Labs (The Frontier)",
         focus: "Experimental Tools (Opal, Stitch, Flow)",
         difficulty: "Intermediate",
@@ -816,6 +856,12 @@ The Labs philosophy is 'Speed of Thought to Speed of Execution':
             options: ["Immediately after creation", "When the tool earns its permanence and requires daily use", "Never", "When you have more data"],
             correctAnswer: 1,
             explanation: "Graduate to permanent infrastructure only when a tool proves its long-term value and requires maintenance, DevOps, and scaling."
+          },
+          {
+            question: "What is the core philosophy of Google Labs tools like Stitch and Opal?",
+            options: ["Slow and steady development", "Speed of thought to speed of execution", "Building for eternity", "Exclusively for mobile apps"],
+            correctAnswer: 1,
+            explanation: "Google Labs focuses on rapid prototyping, enabling architects to move from a concept to a functional 'transient app' in minutes."
           }
         ]
       }
@@ -904,6 +950,12 @@ Time: 8 hours of human work completed in ~4 minutes.
             options: ["Performs all data cleaning", "Deconstructs objectives and handles state routing", "Validates final outputs", "Writes unit tests"],
             correctAnswer: 1,
             explanation: "The Manager Agent is responsible for decomposing high-level objectives into sub-tasks and routing them to specialized worker agents."
+          },
+          {
+            question: "Why is schema validation important in inter-agent communication?",
+            options: ["To make the code look better", "To ensure reliable state transfer and prevent logical failures between specialists", "To reduce the number of agents", "To encrypt the data"],
+            correctAnswer: 1,
+            explanation: "Typed schemas ensure that the output of one agent is perfectly compatible with the input of the next, preventing 'broken' reasoning loops."
           }
         ]
       },
@@ -974,6 +1026,12 @@ Enterprise AI requires governance infrastructure:
             options: ["When API costs are too low", "When prompt engineering doesn't achieve >95% accuracy on domain-specific tasks", "When you have 5 labeled examples", "Always"],
             correctAnswer: 1,
             explanation: "Fine-tuning is recommended when high-fidelity domain accuracy cannot be achieved through prompt engineering alone, typically requiring hundreds or thousands of high-quality examples."
+          },
+          {
+            question: "Which Vertex AI feature ensures that AI data remains within an organization's security perimeter?",
+            options: ["Model Garden", "VPC Service Controls", "Auto-Scaling", "Model Cards"],
+            correctAnswer: 1,
+            explanation: "VPC Service Controls provide a security perimeter for Google Cloud resources to mitigate data exfiltration risks."
           }
         ]
       },
@@ -1042,6 +1100,12 @@ AI tooling transforms the development lifecycle:
             options: ["Autocomplete", "Syntax Highlighting", "Full-Repo Reasoning", "Code Formatting"],
             correctAnswer: 2,
             explanation: "Full-Repo Reasoning allows the AI to understand the entire repository, enabling it to answer complex architectural questions and identify cross-file dependencies."
+          },
+          {
+            question: "According to reports, how much can AI-augmented engineering reduce time spent on boilerplate?",
+            options: ["5-10%", "30-55%", "90-100%", "No reduction"],
+            correctAnswer: 1,
+            explanation: "AI Code Assist significantly reduces repetitive tasks, with developers reporting a 30-55% time saving on boilerplate code."
           }
         ]
       },
@@ -1054,22 +1118,25 @@ AI tooling transforms the development lifecycle:
         lore: "Gemini 3 represents a fundamental step towards autonomous reasoning. It introduces 'Thinking Tokens'-”allowing the model to reason through a problem before revealing the final output.",
         readingContent: `## Exploring the Reasoning Frontier
 
-Gemini 3 is designed for the most complex logical, mathematical, and coding challenges humanity faces. It leverages a new **Frontier Reasoning Architecture** that exposes the model's 'train of thought.'
+Gemini 3 represents a paradigm shift from standard "System 1" (fast, intuitive) token prediction to **System 2 (slow, deliberate) reasoning**. It is designed for the most complex logical, mathematical, and architectural challenges.
 
-### 1. Thinking Tokens & Reasoning Traces
-Unlike standard models that predict the next token in a linear fashion, Gemini 3 uses a **Thinking Budget**. 
+### 1. Thinking Tokens & The Reasoning Trace
+The core innovation of the Gemini 3 series is the introduction of **Thinking Tokens**. Unlike standard models, Gemini 3 generates a hidden **Reasoning Trace** before producing any user-facing output.
 
 ![Gemini 3 Reasoning Trace Visualization](/assets/gemini_3_reasoning_trace.png)
 
-- **The Trace**: The model generates a hidden 'Reasoning Trace' where it tests hypotheses, catches its own errors, and deconstructs multifaceted paradoxes.
-- **Auditability**: As an architect, you can audit these traces to understand *why* a model reached a specific conclusion, ensuring 100% adherence to complex safety and business logic.
+- **Internal Monologue**: The trace acts as an internal scratchpad where the model tests hypotheses, identifies logical inconsistencies, and audits its own derivation steps.
+- **Self-Correction**: If the model detects an error in its reasoning trace, it will backtrack and re-evaluate, leading to significantly higher accuracy in multifaceted problem solving.
+- **Auditability**: For enterprise architects, these traces provide a "black box" recording of the AI's logic, ensuring 100% adherence to complex safety guidelines and business constraints.
 
 ---
 
-### 2. Large-Scale System Deconstruction
-Gemini 3 Pro excels at understanding massive context windows (1.5M - 2M+ tokens) with near-perfect retrieval:
-- **Project-Level Reasoning**: Load entire technical documentations, video archives, and code repositories simultaneously.
-- **Zero-Shot Mastery**: It can learn new programming languages or complex domain-specific logic in a single context window.
+### 2. The Thinking Budget & Context Mastery
+Architects can now control the intensity of the reasoning process through the **Thinking Budget**.
+
+- **Tunable Reasoning**: High-budget sessions allow the model more time to compute "Reasoning Traces," which is essential for solving logical paradoxes or designing entire software architectures.
+- **Context Frontiers (2M+ Tokens)**: Gemini 3 Pro maintains near-perfect "needle-in-a-haystack" retrieval across massive datasets. You can load entire technical archives, multi-hour video logs, and full-stack repositories simultaneously.
+- **Zero-Shot System Adaptation**: The model can learn entirely new domain-specific logic or proprietary languages within a single context window, effectively becoming an expert on your private data instantly.
 
 ---
 
@@ -1101,6 +1168,12 @@ The benchmark for Gemini 3 isn't common knowledge; it is the **unsolved frontier
             options: ["A new form of cryptocurrency", "A hidden reasoning process that happens before the final output", "Tokens used for image generation", "Tokens used for high-speed API access"],
             correctAnswer: 1,
             explanation: "Thinking Tokens allow the model to hiddenly reason through complex problems, test hypotheses, and self-correct before presenting the final answer."
+          },
+          {
+            question: "How does System 2 reasoning differ from standard token prediction?",
+            options: ["It is faster", "It involves deliberate, slow-process reasoning traces to solve complex logic", "It uses more memory", "It only works for math"],
+            correctAnswer: 1,
+            explanation: "System 2 reasoning (Thinking) involves a deliberate, non-linear reasoning process that audits its own logic before outputting a response."
           }
         ]
       }
